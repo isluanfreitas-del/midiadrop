@@ -46,7 +46,7 @@ def resolve_ffmpeg_location() -> Optional[str]:
 
 
 def setup_cookies_file() -> Optional[Path]:
-    """Support optional cookies.txt via env var COOKIES_TXT_B64 or local file."""
+    """Support optional cookies.txt via Render Secret Files, env vars, or local file."""
     b64_val = os.getenv("COOKIES_TXT_B64", "").strip()
     if b64_val:
         target = DOWNLOAD_ROOT / "cookies.txt"
@@ -55,12 +55,20 @@ def setup_cookies_file() -> Optional[Path]:
             return target
         except Exception:
             return None
+    raw_val = os.getenv("COOKIES_TXT", "").strip()
+    if raw_val:
+        target = DOWNLOAD_ROOT / "cookies.txt"
+        try:
+            target.write_text(raw_val, encoding="utf-8")
+            return target
+        except Exception:
+            return None
     env_path = os.getenv("COOKIES_TXT_PATH", "").strip()
     if env_path and Path(env_path).exists():
         return Path(env_path)
-    local_cookies = BASE_DIR.parent / "cookies.txt"
-    if local_cookies.exists():
-        return local_cookies
+    for candidate in (Path("/etc/secrets/cookies.txt"), BASE_DIR.parent / "cookies.txt"):
+        if candidate.exists():
+            return candidate
     return None
 
 
@@ -138,18 +146,26 @@ def base_ydl_opts() -> dict[str, Any]:
         "geo_bypass": True,
         "socket_timeout": 25,
         "retries": 3,
-        "http_headers": {
-            "User-Agent": (
-                "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) "
-                "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"
-            )
-        },
     }
     if FFMPEG_LOCATION:
         opts["ffmpeg_location"] = FFMPEG_LOCATION
     if COOKIES_PATH and COOKIES_PATH.exists():
         opts["cookiefile"] = str(COOKIES_PATH)
     return opts
+
+
+def friendly_ytdlp_error(exc: Exception) -> str:
+    msg = str(exc)
+    if "Sign in to confirm" in msg:
+        return (
+            "O YouTube bloqueou o IP do servidor na nuvem pedindo autenticação. "
+            "Adicione um Secret File 'cookies.txt' no Render para liberar o YouTube."
+        )
+    if "Private video" in msg:
+        return "Este vídeo é privado e não pode ser baixado sem autenticação."
+    if "Video unavailable" in msg:
+        return "Vídeo indisponível ou removido."
+    return f"Não consegui processar este link. ({msg[:180]})"
 
 
 def format_duration(seconds: Any) -> str:
@@ -411,12 +427,7 @@ def run_download_job(job_id: str, url: str, media_type: str, quality: str, job_d
                     }
                 )
     except Exception as exc:
-        msg = str(exc)
-        # Make yt-dlp errors friendlier in Portuguese
-        if "Private video" in msg or "Sign in to confirm" in msg:
-            msg = "Este vídeo exige login ou está privado. Tente outro link ou configure cookies no servidor."
-        elif "Video unavailable" in msg:
-            msg = "Vídeo indisponível ou removido."
+        msg = friendly_ytdlp_error(exc)
         with jobs_lock:
             if job_id in jobs:
                 jobs[job_id].update({"status": "error", "error": msg})
@@ -461,10 +472,7 @@ async def api_info(payload: InfoRequest, request: Request):
     except HTTPException:
         raise
     except Exception as exc:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Não consegui ler este link. Verifique se é público e válido. ({str(exc)[:180]})",
-        )
+        raise HTTPException(status_code=400, detail=friendly_ytdlp_error(exc))
 
 
 @app.post("/api/jobs")
