@@ -153,6 +153,8 @@ def base_ydl_opts() -> dict[str, Any]:
         "geo_bypass": True,
         "socket_timeout": 25,
         "retries": 3,
+        "js_runtimes": {"deno": {"path": None}, "node": {"path": None}},
+        "remote_components": ["ejs:github"],
     }
     if FFMPEG_LOCATION:
         opts["ffmpeg_location"] = FFMPEG_LOCATION

@@ -1,13 +1,17 @@
+FROM denoland/deno:bin AS deno
+
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PORT=8000
 
-# Install ffmpeg and nodejs (helps yt-dlp solve YouTube JS challenges)
+# Install Deno (recommended JS runtime for yt-dlp YouTube extraction)
+COPY --from=deno /deno /usr/local/bin/deno
+
+# Install ffmpeg and ca-certificates
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
-    nodejs \
     ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
