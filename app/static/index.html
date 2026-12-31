@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B0D12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MidiaDrop" />
+  <title>MidiaDrop — YouTube, TikTok &amp; Instagram</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/icon-180.png" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body data-platform="youtube">
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M5 20h14" />
+          </svg>
+        </div>
+        <div>
+          <h1>MidiaDrop</h1>
+          <p class="subtitle">YouTube &bull; TikTok &bull; Instagram</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnShortcutModal" class="icon-pill" type="button" title="Configurar Atalho no iPhone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="3" />
+            <path d="M12 18h.01" />
+          </svg>
+          <span>Atalho iPhone</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Platform Tabs -->
+    <nav class="platform-tabs" role="tablist" aria-label="Plataformas">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="youtube" type="button">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+        </svg>
+        <span>YouTube</span>
+      </button>
+
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tiktok" type="button">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07Z"/>
+        </svg>
+        <span>TikTok</span>
+      </button>
+
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="instagram" type="button">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" />
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+        </svg>
+        <span>Instagram</span>
+      </button>
+    </nav>
+
+    <!-- Main Input Card -->
+    <main>
+      <section class="card input-card">
+        <div class="input-header">
+          <span id="platformHint" class="platform-hint">Cole um link do YouTube (vídeo ou Shorts)</span>
+          <label class="quick-toggle" title="Quando ativado, ao colar um link o download em MP4 começa imediatamente">
+            <input type="checkbox" id="directModeToggle" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span class="toggle-label">Baixar direto</span>
+          </label>
+        </div>
+
+        <div class="url-bar" id="urlBar">
+          <input
+            id="urlInput"
+            type="url"
+            inputmode="url"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            placeholder="Toque aqui para colar o link automaticamente..."
+            aria-label="Link do vídeo"
+          />
+          <button id="btnClear" class="btn-clear hidden" type="button" aria-label="Limpar link">&times;</button>
+          <button id="btnPaste" class="btn-paste" type="button">Colar</button>
+        </div>
+
+        <div class="input-actions">
+          <button id="btnAnalyze" class="btn-primary" type="button">
+            <span class="btn-text">Buscar Qualidades</span>
+            <span class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div id="statusToast" class="inline-toast hidden" role="status"></div>
+      </section>
+
+      <!-- Media Info & Format Picker -->
+      <section id="mediaCard" class="card media-card hidden">
+        <div class="media-preview">
+          <div class="thumb-wrap">
+            <img id="mediaThumb" alt="Capa do vídeo" />
+            <span id="mediaDuration" class="duration-badge hidden"></span>
+          </div>
+          <div class="media-meta">
+            <span id="mediaPlatformBadge" class="platform-badge">YouTube</span>
+            <h2 id="mediaTitle">Título do vídeo</h2>
+            <p id="mediaUploader" class="media-uploader"></p>
+          </div>
+        </div>
+
+        <!-- MP4 vs MP3 -->
+        <div class="format-switch" role="radiogroup" aria-label="Formato">
+          <button class="fmt-btn active" data-type="mp4" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            Vídeo (MP4)
+          </button>
+          <button class="fmt-btn" data-type="mp3" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+            Áudio (MP3)
+          </button>
+        </div>
+
+        <!-- Quality Pills -->
+        <div class="quality-section">
+          <div class="section-label">Qualidade disponível</div>
+          <div id="qualityList" class="quality-grid"></div>
+        </div>
+
+        <button id="btnStartDownload" class="btn-primary btn-download-main" type="button">
+          Preparar Download
+        </button>
+      </section>
+
+      <!-- Active Download Progress & Result -->
+      <section id="progressCard" class="card progress-card hidden">
+        <div class="progress-top">
+          <div>
+            <strong id="progressLabel">Preparando...</strong>
+            <p id="progressSub" class="progress-sub">Conectando ao servidor</p>
+          </div>
+          <span id="progressPercent" class="progress-pct">0%</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+
+        <div id="readyActions" class="ready-actions hidden">
+          <p id="readyFileInfo" class="ready-file-info"></p>
+          <div class="ready-buttons">
+            <button id="btnSaveGallery" class="btn-gallery" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg>
+              <span>Salvar na Galeria (Fotos)</span>
+            </button>
+            <a id="btnDirectFile" class="btn-secondary" href="#" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 20h14" />
+              </svg>
+              <span>Baixar Arquivo</span>
+            </a>
+          </div>
+          <p class="ios-tip">No iPhone, toque em <strong>Salvar na Galeria</strong> e escolha <strong>Salvar Vídeo</strong> no menu do iOS.</p>
+        </div>
+      </section>
+
+      <!-- Recent History -->
+      <section id="historySection" class="history-section hidden">
+        <div class="history-header">
+          <h3>Recentes</h3>
+          <button id="btnClearHistory" class="btn-link" type="button">Limpar</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <!-- Footer tip for iOS Home Screen -->
+    <footer class="app-footer">
+      <p>No iPhone (Safari): toque em <strong>Compartilhar</strong> &rarr; <strong>Adicionar à Tela de Início</strong> para usar como aplicativo.</p>
+    </footer>
+  </div>
+
+  <!-- iPhone Shortcut Setup Modal -->
+  <div id="shortcutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shortcutModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="shortcutModalTitle">Atalho do iPhone (Compartilhar &rarr; Galeria)</h2>
+        <button id="btnCloseModal" class="modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-intro">
+          Crie um atalho de apenas <strong>5 blocos</strong> no app <strong>Atalhos</strong> do iPhone.
+          Quando você tocar em <strong>Compartilhar</strong> no TikTok, Instagram ou YouTube, ele identifica a rede, baixa automaticamente e salva na sua Galeria!
+        </p>
+
+        <div class="endpoint-box">
+          <div class="endpoint-label">URL da API deste servidor</div>
+          <div class="endpoint-row">
+            <code id="shortcutApiUrl"></code>
+            <button id="btnCopyEndpoint" class="btn-copy-small" type="button">Copiar</button>
+          </div>
+        </div>
+
+        <ol class="shortcut-steps">
+          <li>
+            <strong>Ative o menu Compartilhar:</strong> crie um novo atalho no iPhone, toque no ícone <strong>(i)</strong> embaixo e marque <em>"Mostrar na Folha de Compartilhamento"</em> (aceitando <strong>URLs</strong> e <strong>Texto</strong>).
+          </li>
+          <li>
+            <strong>Ação 1 — Codificar URL:</strong> adicione <code>Codificar URL</code> usando a <em>Entrada do Atalho</em>.
+          </li>
+          <li>
+            <strong>Ação 2 — URL:</strong> adicione <code>URL</code> e cole a URL acima seguida do resultado de <em>Texto Codificado em URL</em>:<br />
+            <code class="inline-code" id="shortcutUrlExample"></code>
+          </li>
+          <li>
+            <strong>Ação 3 — Obter Conteúdo do URL:</strong> adicione <code>Obter Conteúdo do URL</code> (método <code>GET</code>).
+          </li>
+          <li>
+            <strong>Ação 4 — Salvar no Álbum de Fotos:</strong> adicione <code>Salvar no Álbum de Fotos</code> (ex: Recentes). Pronto!
+          </li>
+        </ol>
+
+        <div class="modal-tip">
+          <strong>Quer baixar em MP3 pelo atalho?</strong> Basta adicionar <code>&amp;type=mp3</code> no final da URL da Ação 2 (e usar <em>Salvar Arquivo</em> no lugar de <em>Salvar no Álbum de Fotos</em>).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Auth Modal -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet modal-small">
+      <div class="modal-header">
+        <h2>Acesso Protegido</h2>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">Digite a senha configurada neste servidor para continuar.</p>
+        <div class="url-bar">
+          <input id="authPasswordInput" type="password" placeholder="Senha de acesso" />
+          <button id="btnAuthSubmit" class="btn-paste" type="button">Entrar</button>
+        </div>
+        <p id="authError" class="auth-error hidden"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

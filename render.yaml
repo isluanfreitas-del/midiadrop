@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: midiadrop
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: JOB_TTL_SECONDS
+        value: "900"
+      # Opcional: defina uma senha para só você (e quem você escolher) usar o app
+      # - key: APP_PASSWORD
+      #   value: "minha-senha-secreta"
