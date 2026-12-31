@@ -68,7 +68,14 @@ def setup_cookies_file() -> Optional[Path]:
         return Path(env_path)
     for candidate in (Path("/etc/secrets/cookies.txt"), BASE_DIR.parent / "cookies.txt"):
         if candidate.exists():
-            return candidate
+            # Copy into writable temp dir because Render mounts /etc/secrets as read-only
+            # and yt-dlp writes updated cookies back to the cookiefile on close.
+            target = DOWNLOAD_ROOT / "cookies.txt"
+            try:
+                shutil.copyfile(candidate, target)
+                return target
+            except Exception:
+                return candidate
     return None
 
 
